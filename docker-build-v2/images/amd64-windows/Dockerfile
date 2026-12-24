@@ -23,7 +23,7 @@ ENV MINGWLIBS=/build/mingwlibs64
 COPY amd64-windows/toolchain.cmake .
 
 # Build SDL3 for MinGW cross-compile (mingwlibs64 only ships SDL2)
-ARG SDL3_VERSION="3.2.10"
+ARG SDL3_VERSION="3.2.30"
 RUN curl -fsSL "https://github.com/libsdl-org/SDL/releases/download/release-${SDL3_VERSION}/SDL3-${SDL3_VERSION}.tar.gz" -o SDL3.tar.gz \
  && tar xzf SDL3.tar.gz \
  && mkdir -p SDL3-${SDL3_VERSION}/build \
