@@ -7,9 +7,6 @@
 
 #include <SDL3/SDL.h>
 
-#ifndef SDL_INIT_EVERYTHING
-#define SDL_INIT_EVERYTHING (SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_EVENTS | SDL_INIT_GAMEPAD | SDL_INIT_SENSOR | SDL_INIT_HAPTIC)
-#endif
 
 #ifndef SDL_HAS_KEYREPEAT
 #define SDL_HAS_KEYREPEAT
@@ -40,7 +37,7 @@ bool SDL_Init(Uint32 flags) {
 
 	stubSurface.w = 512;
 	stubSurface.h = 512;
-	stubSubSystemsInit = SDL_INIT_EVERYTHING;
+	stubSubSystemsInit = SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_EVENTS;
 
 	return true;
 }
